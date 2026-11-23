@@ -4,3 +4,27 @@ h1{
     padding: 10px;
     text-align: center;
 }
+
+h2{
+    background-color: rgb(255, 255, 255);
+    color: black;
+    padding: 5px;
+    text-align: center;
+
+}
+
+p{
+    color: black;
+    padding: auto;
+    text-align: center;
+}
+footer{
+    background-color: #e9982f;
+    color: aliceblue;
+    text-align: center;
+    padding: 10px;
+}
+
+nav{
+    text-align: center;
+}
