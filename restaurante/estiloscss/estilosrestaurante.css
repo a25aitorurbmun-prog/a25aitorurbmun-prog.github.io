@@ -1,19 +1,152 @@
-h1{
-color: rgb(7, 63, 63);
-background-color: rgb(0, 250, 167);
-padding: auto;
-text-align: center;
-}
-h2{
-color: rgb(228, 91, 91);
-background-color: aquamarine;
-padding: 20px;
-text-align: center;
+/* Reinicia los estilos del navegador para partir de una base coherente. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-h5{
-color: rgb(228, 91, 91);
-background-color: aquamarine;
-padding: 20px;
-text-align: center;
+/* Define la misma paleta cálida que las páginas de recetas. */
+:root {
+    --color-text: rgb(48, 42, 34);
+    --color-paper: #fffaf0;
+    --color-card: #ffffff;
+    --color-accent: oklch(57% 0.13 48);
+    --color-accent-dark: #713e20;
+    --color-border: rgb(222, 207, 183);
+}
+
+/* Aplica tipografía, fondo y color base a la página principal. */
+.restaurant-page {
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    color: var(--color-text);
+    font-family: "DM Sans", sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Destaca la cabecera y centra el título y la presentación. */
+.site-header {
+    padding: 2rem 1rem;
+    background-color: var(--color-accent-dark);
+    color: var(--color-card);
+    text-align: center;
+}
+
+/* Ajusta el tamaño y el espaciado del título principal. */
+.site-header h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+/* Separa el texto introductorio del título y de la imagen. */
+.site-header p {
+    margin: 0.75em 0 1.25em;
+}
+
+/* Alinea el icono de Google Fonts con el texto del título. */
+.material-symbols-outlined {
+    vertical-align: middle;
+    font-size: 1.2em;
+}
+
+/* Centra la imagen y evita que supere el ancho disponible. */
+.restaurant-image {
+    display: block;
+    width: min(100%, 22rem);
+    height: auto;
+    margin: 0 auto;
+    border: 0.25rem solid var(--color-card);
+    border-radius: 1rem;
+}
+
+/* Distribuye los enlaces de navegación y da separación a la barra. */
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
+    padding: 1rem;
+    background-color: var(--color-card);
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Quita el subrayado de los enlaces del menú y de las tarjetas. */
+.restaurant-page a {
+    color: var(--color-accent-dark);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Señala los enlaces al pasar el puntero o al recorrerlos con teclado. */
+.restaurant-page a:hover,
+.restaurant-page a:focus-visible {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+/* Centra las tarjetas y las organiza en columnas adaptables. */
+#restaurant-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.5rem;
+    width: min(100% - 2rem, 64rem);
+    margin: 2rem auto;
+}
+
+/* Usa padding, borde y margen para dar forma a cada bloque de contenido. */
+.restaurant-card {
+    padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    margin-bottom: 0.5rem;
+    background-color: var(--color-card);
+    box-shadow: 0 0.4rem 1.2rem rgb(48 42 34 / 8%);
+}
+
+/* Da jerarquía a los títulos de las secciones. */
+.restaurant-card h2 {
+    margin-bottom: 0.75em;
+    color: var(--color-accent-dark);
+    font-size: 1.5rem;
+}
+
+/* Cambia los puntos predeterminados de la lista de recetas por cuadrados. */
+.restaurant-card ul {
+    padding-left: 1.5em;
+    list-style-type: square;
+}
+
+/* Separa los enlaces de contacto para facilitar su lectura y selección. */
+#reservas a {
+    display: block;
+    margin-top: 0.75em;
+}
+
+/* Centra y distingue el pie de página del contenido principal. */
+.site-footer {
+    padding: 1.25rem;
+    background-color: var(--color-accent-dark);
+    color: var(--color-card);
+    text-align: center;
+}
+
+/* Deja espacio entre el enlace del pie y el texto de copyright. */
+.site-footer p {
+    margin-top: 0.5em;
+}
+
+/* Ajusta el título para pantallas estrechas. */
+@media (max-width: 42rem) {
+    /* Reduce el título para que quepa en una sola línea cuando sea posible. */
+    .site-header h1 {
+        font-size: 1.6rem;
+    }
+
+    /* Reduce el espacio de las tarjetas en pantallas pequeñas. */
+    .restaurant-card {
+        padding: 1.25rem;
+    }
 }

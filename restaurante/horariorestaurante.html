@@ -1,47 +1,70 @@
 <!DOCTYPE html>
-<html lang="es"> Horario restaurante </html>
-<table style="border-collapse: collapse;">
-    <thead>
-        <tr>
-            <th scope="col" style="border: 1px solid black;">Horario</th>
-            <th scope="col" style="border: 1px solid black;">Lunes</th>
-            <th scope="col" style="border: 1px solid black;">Martes</th>
-            <th scope="col" style="border: 1px solid black;">Miércoles</th>
-            <th scope="col" style="border: 1px solid black;">Jueves</th>
-            <th scope="col" style="border: 1px solid black;">Viernes</th>
-            <th scope="col" style="border: 1px solid black;">Sábado</th>
-            <th scope="col" style="border: 1px solid black;">Domingo</th>
-        </tr>
-    </thead>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horario | Restaurante El Buen Sabor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+    <link rel="stylesheet" href="estiloscss/estilohorario.css">
+</head>
+<body class="hours-page">
+    <header class="hours-header">
+        <h1><span class="material-symbols-outlined" aria-hidden="true">schedule</span> Horario del restaurante</h1>
+        <p>Consulta nuestros horarios de apertura.</p>
+    </header>
 
-    <tbody>
-        <tr>
-            <th scope="row" style="border: 1px solid black;">Mañana</th>
-            <td style="border: 1px solid black;">12:00 a<br>16:00</td>
-            <td style="border: 1px solid black;">12:00 a<br>16:00</td>
-            <td style="border: 1px solid black;">Cerrado</td>
-            <td style="border: 1px solid black;">12:00 a<br>16:00</td>
-            <td style="border: 1px solid black;">12:00 a<br>16:00</td>
-            <td style="border: 1px solid black;">13:30 a<br>17:00</td>
-            <td style="border: 1px solid black;">12:00 a<br>16:00</td>
-        </tr>
-        <tr>
-            <th scope="row" style="border: 1px solid black;">Noche</th>
-            <td style="border: 1px solid black;">9:00 a<br>00:00</td>
-            <td style="border: 1px solid black;">9:00 a<br>00:00</td>
-            <td style="border: 1px solid black;">Cerrado</td>
-            <td style="border: 1px solid black;">9:00 a<br>00:00</td>
-            <td style="border: 1px solid black;">9:00 a<br>00:00</td>
-            <td style="border: 1px solid black;">9:00 a<br>01:00</td>
-            <td style="border: 1px solid black;">9:00 a<br>01:00</td>
-        </tr>
-    </tbody>
+    <main id="hours-content">
+        <div class="table-wrapper">
+            <table class="hours-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Horario</th>
+                        <th scope="col">Lunes</th>
+                        <th scope="col">Martes</th>
+                        <th scope="col">Miércoles</th>
+                        <th scope="col">Jueves</th>
+                        <th scope="col">Viernes</th>
+                        <th scope="col">Sábado</th>
+                        <th scope="col">Domingo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Mañana</th>
+                        <td>12:00 a<br>16:00</td>
+                        <td>12:00 a<br>16:00</td>
+                        <td>Cerrado</td>
+                        <td>12:00 a<br>16:00</td>
+                        <td>12:00 a<br>16:00</td>
+                        <td>13:30 a<br>17:00</td>
+                        <td>12:00 a<br>16:00</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Noche</th>
+                        <td>9:00 a<br>00:00</td>
+                        <td>9:00 a<br>00:00</td>
+                        <td>Cerrado</td>
+                        <td>9:00 a<br>00:00</td>
+                        <td>9:00 a<br>00:00</td>
+                        <td>9:00 a<br>01:00</td>
+                        <td>9:00 a<br>01:00</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th scope="row">Resumen</th>
+                        <td colspan="7">Abierto 6 días a la semana</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <a class="back-link" href="restaurante.html">Volver al restaurante</a>
+    </main>
 
-    <tfoot>
-        <tr>
-            <th scope="row" style="border: 1px solid black;">Resumen</th>
-            <td colspan="7" style="border: 1px solid black;">Abierto 6 días a la semana</td>
-        </tr>
-    </tfoot>
-</table>
-<a href="restaurante.html">Volver a restaurante</a>
+    <footer class="hours-footer">
+        <p>© 2026 Restaurante El Buen Sabor</p>
+    </footer>
+</body>
+</html>

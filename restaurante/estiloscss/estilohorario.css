@@ -1,0 +1,142 @@
+/* Reinicia los estilos del navegador para partir de una base coherente. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Mantiene la paleta cálida usada en las recetas y en la página principal. */
+:root {
+    --color-text: rgb(48, 42, 34);
+    --color-paper: #fffaf0;
+    --color-card: #ffffff;
+    --color-accent: oklch(57% 0.13 48);
+    --color-accent-dark: #713e20;
+    --color-border: rgb(222, 207, 183);
+}
+
+/* Aplica la tipografía, el fondo y el color general de la página. */
+.hours-page {
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    color: var(--color-text);
+    font-family: "DM Sans", sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Destaca la cabecera y centra el título y el texto introductorio. */
+.hours-header {
+    padding: 2rem 1rem;
+    background-color: var(--color-accent-dark);
+    color: var(--color-card);
+    text-align: center;
+}
+
+/* Ajusta el tamaño y la altura de línea del título. */
+.hours-header h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+/* Alinea el icono de Google Fonts con el texto del título. */
+.material-symbols-outlined {
+    vertical-align: middle;
+    font-size: 1.2em;
+}
+
+/* Separa el contenido principal de la cabecera y del pie de página. */
+#hours-content {
+    width: min(100% - 2rem, 72rem);
+    margin: 2rem auto;
+}
+
+/* Permite desplazar la tabla horizontalmente en pantallas pequeñas. */
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background-color: var(--color-card);
+    box-shadow: 0 0.4rem 1.2rem rgb(48 42 34 / 8%);
+}
+
+/* Da una estructura uniforme a las celdas y ocupa todo el contenedor. */
+.hours-table {
+    width: 100%;
+    min-width: 46rem;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+/* Estiliza los encabezados de los días y de los turnos. */
+.hours-table thead th,
+.hours-table tbody th {
+    padding: 0.9rem 0.75rem;
+    background-color: var(--color-accent-dark);
+    color: var(--color-card);
+    font-weight: 700;
+}
+
+/* Separa visualmente cada celda de horario con bordes suaves. */
+.hours-table td {
+    padding: 0.85rem 0.65rem;
+    border: 1px solid var(--color-border);
+}
+
+/* Diferencia las filas pares de las impares para facilitar la lectura. */
+.hours-table tbody tr:nth-child(even) {
+    background-color: #f3eadc;
+}
+
+/* Resalta la fila bajo el puntero sin perder el contraste del texto. */
+.hours-table tbody tr:hover {
+    background-color: oklch(88% 0.07 75);
+}
+
+/* Da estilo a la fila de resumen al final de la tabla. */
+.hours-table tfoot th,
+.hours-table tfoot td {
+    padding: 0.9rem;
+    border-top: 2px solid var(--color-accent-dark);
+    background-color: var(--color-card);
+    color: var(--color-accent-dark);
+    font-weight: 700;
+}
+
+/* Muestra el enlace para volver como un botón centrado. */
+.back-link {
+    display: block;
+    width: fit-content;
+    margin: 1.5rem auto;
+    padding: 0.65rem 1.1rem;
+    border-radius: 0.6rem;
+    background-color: var(--color-accent-dark);
+    color: var(--color-card);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Cambia el aspecto del enlace al pasar el puntero o al enfocarlo. */
+.back-link:hover,
+.back-link:focus-visible {
+    background-color: var(--color-accent);
+    text-decoration: underline;
+}
+
+/* Centra y distingue el pie de página del contenido. */
+.hours-footer {
+    padding: 1.25rem;
+    background-color: var(--color-accent-dark);
+    color: var(--color-card);
+    text-align: center;
+}
+
+/* Reduce el título en pantallas pequeñas. */
+@media (max-width: 42rem) {
+    /* Ajusta el tamaño del título a móviles. */
+    .hours-header h1 {
+        font-size: 1.6rem;
+    }
+}

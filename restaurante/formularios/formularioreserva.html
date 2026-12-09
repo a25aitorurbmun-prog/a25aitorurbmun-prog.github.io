@@ -1,27 +1,67 @@
 <!DOCTYPE html>
-<header>
+<html lang="es">
+<head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulario de reserva</title>
-    <body
-<form>
-  <h2>Haz una reserva</h2>
+    <title>Reserva | Restaurante El Buen Sabor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+    <link rel="stylesheet" href="../estiloscss/estiosfomularios.css">
+</head>
+<body class="form-page">
+    <header class="form-header">
+        <h1><span class="material-symbols-outlined" aria-hidden="true">event_available</span> Reservas</h1>
+        <p>Completa el formulario para solicitar una mesa.</p>
+    </header>
 
-  <input type="text" name="nombre" placeholder="Su nombre">
-  <input type="number" name="clientes" placeholder="Número de clientes">
+    <main class="form-main">
+        <form id="reservation-form" class="restaurant-form">
+            <h2>Haz una reserva</h2>
 
-  <input type="email" name="correo" placeholder="Su correo electrónico">
-  <input type="tel" name="telefono" placeholder="Su teléfono">
+            <div class="form-field">
+                <label for="reservation-name">Nombre</label>
+                <input id="reservation-name" type="text" name="nombre" placeholder="Su nombre">
+            </div>
 
-  <input type="date" name="fecha">
-  <input type="time" name="hora">
+            <div class="form-field">
+                <label for="reservation-guests">Número de clientes</label>
+                <input id="reservation-guests" type="number" name="clientes" placeholder="Número de clientes">
+            </div>
 
-  <textarea name="mensaje" placeholder="Su mensaje"></textarea>
+            <div class="form-field">
+                <label for="reservation-email">Correo electrónico</label>
+                <input id="reservation-email" type="email" name="correo" placeholder="Su correo electrónico">
+            </div>
 
-  <button type="submit">Solicitar reserva</button>
-  </p>
-</form>
-<a href="../restaurante.html">Volver a Restaurante</a>
-<footer>
-    <p>© 2026 Restaurante el buen sabor.</p>
+            <div class="form-field">
+                <label for="reservation-phone">Teléfono</label>
+                <input id="reservation-phone" type="tel" name="telefono" placeholder="Su teléfono">
+            </div>
+
+            <div class="form-field">
+                <label for="reservation-date">Fecha</label>
+                <input id="reservation-date" type="date" name="fecha">
+            </div>
+
+            <div class="form-field">
+                <label for="reservation-time">Hora</label>
+                <input id="reservation-time" type="time" name="hora">
+            </div>
+
+            <div class="form-field form-field--full">
+                <label for="reservation-message">Mensaje (opcional)</label>
+                <textarea id="reservation-message" name="mensaje" placeholder="Indica cualquier detalle adicional"></textarea>
+            </div>
+
+            <button type="submit">Solicitar reserva</button>
+        </form>
+
+        <a class="back-link" href="../restaurante.html">Volver al restaurante</a>
+    </main>
+
+    <footer class="form-footer">
+        <p>© 2026 Restaurante El Buen Sabor</p>
+    </footer>
+</body>
+</html>

@@ -1,29 +1,58 @@
 <!DOCTYPE html>
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulario de contacto</title>
-    <body>
-<form>
-  <h2>Envíenos su mensaje</h2>
+    <title>Contacto | Restaurante El Buen Sabor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+    <link rel="stylesheet" href="../estiloscss/estiosfomularios.css">
+</head>
+<body class="form-page">
+    <header class="form-header">
+        <h1><span class="material-symbols-outlined" aria-hidden="true">mail</span> Contacto</h1>
+        <p>Cuéntanos en qué podemos ayudarte.</p>
+    </header>
 
-  <input type="text" name="nombre" placeholder="Su nombre">
-  <input type="email" name="correo" placeholder="Su correo electrónico">
-  <input type="tel" name="telefono" placeholder="Su teléfono">
+    <main class="form-main">
+        <form id="contact-form" class="restaurant-form">
+            <h2>Envíenos su mensaje</h2>
 
-  <br><br>
+            <div class="form-field">
+                <label for="contact-name">Nombre</label>
+                <input id="contact-name" type="text" name="nombre" placeholder="Su nombre">
+            </div>
 
-  <input type="text" name="asunto" placeholder="Asunto">
+            <div class="form-field">
+                <label for="contact-email">Correo electrónico</label>
+                <input id="contact-email" type="email" name="correo" placeholder="Su correo electrónico">
+            </div>
 
-  <br><br>
+            <div class="form-field">
+                <label for="contact-phone">Teléfono</label>
+                <input id="contact-phone" type="tel" name="telefono" placeholder="Su teléfono">
+            </div>
 
-  <textarea name="mensaje" placeholder="Su mensaje" maxlength="500"></textarea>
-  <p>0 / 500</p>
+            <div class="form-field">
+                <label for="contact-subject">Asunto</label>
+                <input id="contact-subject" type="text" name="asunto" placeholder="Asunto">
+            </div>
 
-  <button type="submit">Enviar</button>
-</form>
-<a href="../restaurante.html">Volver al restaurante</a>
+            <div class="form-field form-field--full">
+                <label for="contact-message">Mensaje</label>
+                <textarea id="contact-message" name="mensaje" placeholder="Su mensaje" maxlength="500"></textarea>
+                <small>Máximo 500 caracteres.</small>
+            </div>
 
-<footer>
-    <p>© 2026 Restaurante el buen sabor.</p>
+            <button type="submit">Enviar mensaje</button>
+        </form>
+
+        <a class="back-link" href="../restaurante.html">Volver al restaurante</a>
+    </main>
+
+    <footer class="form-footer">
+        <p>© 2026 Restaurante El Buen Sabor</p>
+    </footer>
+</body>
+</html>

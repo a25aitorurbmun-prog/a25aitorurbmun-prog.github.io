@@ -1,0 +1,149 @@
+/* Reinicia los estilos del navegador para partir de una base coherente. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Define la paleta común para las páginas de recetas con varios formatos de color. */
+:root {
+    --color-text: rgb(48, 42, 34);
+    --color-paper: #fffaf0;
+    --color-card: #ffffff;
+    --color-accent: oklch(57% 0.13 48);
+    --color-accent-dark: #713e20;
+    --color-border: rgb(222, 207, 183);
+}
+
+/* Aplica tipografía, color y espaciado base a cada página de receta. */
+.recipe-page {
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    color: var(--color-text);
+    font-family: "DM Sans", sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Presenta el título de la receta centrado dentro de una cabecera destacada. */
+.recipe-page header {
+    padding: 2rem 1rem;
+    background-color: var(--color-accent-dark);
+    color: var(--color-card);
+    text-align: center;
+}
+
+/* Ajusta el tamaño y el espaciado del título principal. */
+.recipe-page h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+/* Alinea el icono de Google Fonts con el texto del título. */
+.material-symbols-outlined {
+    vertical-align: middle;
+    font-size: 1.2em;
+}
+
+/* Centra la navegación y separa el enlace de vuelta del contenido. */
+.recipe-page nav {
+    margin: 1.25rem auto 0;
+    text-align: center;
+}
+
+/* Quita el subrayado de los enlaces del menú y de descarga. */
+.recipe-page nav a,
+.recipe-page aside a {
+    color: var(--color-accent-dark);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Muestra una señal visual al pasar el puntero o enfocar un enlace. */
+.recipe-page nav a:hover,
+.recipe-page aside a:hover,
+.recipe-page nav a:focus-visible,
+.recipe-page aside a:focus-visible {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+/* Maqueta las tarjetas de ingredientes y preparación y centra el contenedor. */
+#recipe-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    width: min(100% - 2rem, 64rem);
+    margin: 2rem auto;
+}
+
+/* Aplica el modelo de cajas a cada bloque de la receta. */
+.recipe-card {
+    padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background-color: var(--color-card);
+    box-shadow: 0 0.4rem 1.2rem rgb(48 42 34 / 8%);
+}
+
+/* Da jerarquía a los subtítulos y los separa del contenido. */
+.recipe-card h2 {
+    margin-bottom: 0.75em;
+    color: var(--color-accent-dark);
+    font-size: 1.5rem;
+}
+
+/* Cambia los puntos predeterminados de la lista de ingredientes por cuadrados. */
+.recipe-card ul {
+    list-style-type: square;
+}
+
+/* Alinea las listas dentro de las tarjetas y mantiene espacio entre pasos. */
+.recipe-card ul,
+.recipe-card ol {
+    padding-left: 1.5em;
+}
+
+/* Separa visualmente cada ingrediente y cada paso de preparación. */
+.recipe-card li {
+    margin-bottom: 0.45em;
+}
+
+/* Centra y limita el tamaño de las imágenes sin deformarlas. */
+.recipe-image {
+    display: block;
+    width: min(100%, 38rem);
+    height: auto;
+    margin: 0 auto 1.25rem;
+    border-radius: 0.75rem;
+    object-fit: cover;
+}
+
+/* Centra el enlace de descarga debajo de las tarjetas. */
+.recipe-page aside {
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+/* Da un estilo discreto y centrado al pie de página. */
+.recipe-page footer {
+    padding: 1rem;
+    background-color: var(--color-accent-dark);
+    color: var(--color-card);
+    text-align: center;
+}
+
+/* Reorganiza las tarjetas en una columna en pantallas estrechas. */
+@media (max-width: 42rem) {
+    /* Mantiene legible el contenido en dispositivos pequeños. */
+    #recipe-content {
+        grid-template-columns: 1fr;
+    }
+
+    /* Reduce el título para evitar que ocupe demasiado espacio. */
+    .recipe-page h1 {
+        font-size: 1.6rem;
+    }
+}

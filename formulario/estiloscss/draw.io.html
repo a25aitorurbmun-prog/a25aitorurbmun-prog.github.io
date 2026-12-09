@@ -1,0 +1,109 @@
+<mxfile host="app.diagrams.net" modified="2026-11-28T10:34:00.000Z" agent="Gemini" version="24.7.17">
+  <diagram name="Arquitectura DNS smr12.net" id="dns-smr12">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- DOMINIO RAÍZ (CÍRCULO) -->
+        <mxCell id="root" value=". (Raíz)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="540" y="30" width="80" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- TLD .net (CÍRCULO) -->
+        <mxCell id="net" value="net" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="540" y="150" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-root-net" style="endArrow=classic;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="root" target="net">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- DOMINIO PRINCIPAL smr12.net (CÍRCULO) -->
+        <mxCell id="smr12" value="smr12&#xa;(Zona Directa)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="525" y="270" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-net-smr12" style="endArrow=classic;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="net" target="smr12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- SUBDOMINIO gestión.smr12.net (CÍRCULO) -->
+        <mxCell id="gestion" value="gestión&#xa;(Subdominio)&#xa;A: 10.33.12.1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="440" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-smr12-gestion" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="smr12" target="gestion">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="975" y="325" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- SERVIDOR w201212 / wserver12 (CUBO) -->
+        <mxCell id="srv-w201212" value="w201212 / wserver12&#xa;[SOA, NS, MX (5)]&#xa;A: 10.33.12.1&#xa;A: 172.24.128.115" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;size=15;" vertex="1" parent="1">
+          <mxGeometry x="130" y="450" width="170" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-smr12-srv" style="endArrow=classic;html=1;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="smr12" target="srv-w201212">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="215" y="325" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ALIAS DEL SERVIDOR: ws12 (CUADRADO) -->
+        <mxCell id="cname-ws12" value="ws12&#xa;(CNAME)&#xa;-> wserver12.smr12.net" style="whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="610" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-srv-ws12" style="endArrow=classic;html=1;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="srv-w201212" target="cname-ws12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- EQUIPO FINAL Ubuntu12 (CUADRADO) -->
+        <mxCell id="host-ubuntu12" value="Ubuntu12&#xa;(Host A)&#xa;10.33.12.5" style="whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="450" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-smr12-ubuntu" style="endArrow=classic;html=1;exitX=0.3;exitY=0.95;entryX=0.5;entryY=0;" edge="1" parent="1" source="smr12" target="host-ubuntu12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ALIAS DE UBUNTU: ubun12 (CUADRADO) -->
+        <mxCell id="cname-ubun12" value="ubun12&#xa;(CNAME)&#xa;-> Ubuntu12.smr12.net" style="whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="610" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-ubuntu-ubun12" style="endArrow=classic;html=1;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="host-ubuntu12" target="cname-ubun12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- EQUIPO FINAL w12 (CUADRADO) -->
+        <mxCell id="host-w12" value="w12&#xa;(Host A)&#xa;10.33.12.4" style="whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="450" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-smr12-w12" style="endArrow=classic;html=1;exitX=0.7;exitY=0.95;entryX=0.5;entryY=0;" edge="1" parent="1" source="smr12" target="host-w12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ALIAS DE W12: w712 (CUADRADO) -->
+        <mxCell id="cname-w712" value="w712&#xa;(CNAME)&#xa;-> w12.smr12.net" style="whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="610" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-w12-w712" style="endArrow=classic;html=1;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="host-w12" target="cname-w712">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- EQUIPO FINAL DENTRO DEL SUBDOMINIO: Ubuntudhcp12 (CUADRADO) -->
+        <mxCell id="host-ubuntudhcp12" value="Ubuntudhcp12&#xa;(Host A)&#xa;10.33.12.5" style="whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="920" y="610" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-gestion-dhcp" style="endArrow=classic;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="gestion" target="host-ubuntudhcp12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- LEYENDA -->
+        <mxCell id="legend-box" value="LEYENDA:&#xa;● Círculo = Dominio / Subdominio&#xa;■ Cubo = Servidor (SOA, NS, MX)&#xa;□ Cuadrado = Equipo final / Alias (A, CNAME)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#000000;spacingLeft=8;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="270" height="80" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

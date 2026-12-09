@@ -1,0 +1,187 @@
+/* Reinicia los estilos del navegador para partir de una base coherente. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Mantiene la paleta cálida usada en las demás páginas del restaurante. */
+:root {
+    --color-text: rgb(48, 42, 34);
+    --color-paper: #fffaf0;
+    --color-card: #ffffff;
+    --color-accent: #a85b25;
+    --color-accent: oklch(57% 0.13 48);
+    --color-accent-dark: #713e20;
+    --color-border: rgb(222, 207, 183);
+}
+
+/* Aplica tipografía, fondo y color base a los dos formularios. */
+.form-page {
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    color: var(--color-text);
+    font-family: "DM Sans", sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Destaca la cabecera y centra el icono, el título y el texto introductorio. */
+.form-header {
+    padding: 2rem 1rem;
+    background-color: var(--color-accent-dark);
+    color: var(--color-card);
+    text-align: center;
+}
+
+/* Ajusta el tamaño y la altura de línea del título. */
+.form-header h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+/* Separa el texto introductorio del encabezado. */
+.form-header p {
+    margin-top: 0.75em;
+}
+
+/* Alinea los iconos de Google Fonts con el texto de los títulos. */
+.material-symbols-outlined {
+    vertical-align: middle;
+    font-size: 1.2em;
+}
+
+/* Limita y centra el contenido principal de cada formulario. */
+.form-main {
+    width: min(100% - 2rem, 48rem);
+    margin: 2rem auto;
+}
+
+/* Organiza los campos en dos columnas y aplica el modelo de cajas. */
+.restaurant-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding: 2rem;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background-color: var(--color-card);
+    box-shadow: 0 0.4rem 1.2rem rgb(48 42 34 / 8%);
+}
+
+/* Extiende el título por todo el ancho de la cuadrícula. */
+.restaurant-form h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 0.25em;
+    color: var(--color-accent-dark);
+    font-size: 1.5rem;
+}
+
+/* Apila cada etiqueta, control y texto de ayuda con espacio uniforme. */
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+/* Permite que los campos de mensaje ocupen las dos columnas. */
+.form-field--full {
+    grid-column: 1 / -1;
+}
+
+/* Destaca las etiquetas para que cada campo se identifique claramente. */
+.form-field label {
+    font-weight: 700;
+}
+
+/* Da un aspecto uniforme a los campos de entrada y áreas de texto. */
+.restaurant-form input,
+.restaurant-form textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    background-color: var(--color-card);
+    color: var(--color-text);
+    font: inherit;
+}
+
+/* Muestra el foco del teclado con un borde visible. */
+.restaurant-form input:focus-visible,
+.restaurant-form textarea:focus-visible {
+    outline: 0.2rem solid var(--color-accent);
+    outline-offset: 0.1rem;
+}
+
+/* Da espacio suficiente para escribir mensajes y permite ajustar su altura. */
+.restaurant-form textarea {
+    min-height: 9rem;
+    resize: vertical;
+}
+
+/* Muestra la indicación de caracteres en un tamaño secundario. */
+.form-field small {
+    color: var(--color-text);
+    font-size: 0.875rem;
+}
+
+/* Estiliza el botón principal y ocupa todo el ancho del formulario. */
+.restaurant-form button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 0.75rem 1.25rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background-color: var(--color-accent-dark);
+    color: var(--color-card);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+/* Indica visualmente cuándo el botón está bajo el puntero o enfocado. */
+.restaurant-form button:hover,
+.restaurant-form button:focus-visible {
+    background-color: var(--color-accent);
+}
+
+/* Centra el enlace de regreso y elimina su subrayado inicial. */
+.back-link {
+    display: block;
+    width: fit-content;
+    margin: 1.5rem auto;
+    color: var(--color-accent-dark);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Subraya el enlace de regreso al pasar el puntero o enfocarlo. */
+.back-link:hover,
+.back-link:focus-visible {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+/* Centra y distingue el pie de página del contenido. */
+.form-footer {
+    padding: 1.25rem;
+    background-color: var(--color-accent-dark);
+    color: var(--color-card);
+    text-align: center;
+}
+
+/* Reorganiza los campos en una columna en pantallas estrechas. */
+@media (max-width: 42rem) {
+    /* Reduce el título para adaptarlo a dispositivos móviles. */
+    .form-header h1 {
+        font-size: 1.6rem;
+    }
+
+    /* Mantiene todos los campos en una sola columna en móviles. */
+    .restaurant-form {
+        grid-template-columns: 1fr;
+        padding: 1.25rem;
+    }
+}
